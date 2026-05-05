@@ -1,0 +1,232 @@
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Georgia',serif;background:#f9f7f4;color:#1a1a1a;}
+.topbar{background:#1a3a2a;color:#d4af6a;text-align:center;padding:10px 20px;font-size:13px;letter-spacing:0.05em;font-family:sans-serif;}
+#clock{font-size:15px;font-weight:bold;color:#fff;}
+nav{background:#fff;border-bottom:2px solid #1a3a2a;display:flex;align-items:center;justify-content:space-between;padding:16px 40px;}
+.nav-brand{font-size:1.3rem;font-weight:bold;color:#1a3a2a;letter-spacing:0.04em;}
+.nav-brand span{color:#d4af6a;}
+.nav-links{display:flex;gap:28px;}
+.nav-links a{color:#1a3a2a;text-decoration:none;font-family:sans-serif;font-size:0.85rem;letter-spacing:0.08em;text-transform:uppercase;font-weight:600;border-bottom:2px solid transparent;padding-bottom:2px;transition:border-color 0.2s;}
+.nav-links a:hover{border-color:#d4af6a;}
+.hero{background:#1a3a2a;color:#fff;text-align:center;padding:80px 40px 70px;}
+.hero-cross{font-size:3rem;color:#d4af6a;margin-bottom:16px;display:block;}
+.hero h1{font-size:2.8rem;font-weight:bold;letter-spacing:0.03em;margin-bottom:12px;}
+.hero h1 span{color:#d4af6a;}
+.hero p{font-size:1.1rem;color:#c8d8c0;max-width:500px;margin:0 auto 28px;font-style:italic;}
+.hero-btn{display:inline-block;background:#d4af6a;color:#1a3a2a;padding:14px 36px;font-family:sans-serif;font-weight:700;font-size:0.9rem;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;}
+.hero-btn:hover{background:#e8c97e;}
+.service-bar{background:#d4af6a;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:0;}
+.service-item{padding:20px 16px;border-right:1px solid rgba(26,58,42,0.2);}
+.service-item:last-child{border-right:none;}
+.service-item .label{font-family:sans-serif;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.15em;color:#1a3a2a;margin-bottom:4px;}
+.service-item .value{font-size:1rem;font-weight:bold;color:#1a3a2a;}
+section{padding:60px 40px;max-width:900px;margin:0 auto;}
+.section-tag{font-family:sans-serif;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.2em;color:#d4af6a;margin-bottom:8px;}
+.section-title{font-size:2rem;color:#1a3a2a;margin-bottom:20px;}
+.divider{width:50px;height:3px;background:#d4af6a;margin-bottom:24px;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;}
+.about-text{color:#444;line-height:1.9;font-size:0.97rem;}
+.values-list{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.values-list li{display:flex;align-items:center;gap:10px;font-family:sans-serif;font-size:0.9rem;color:#1a3a2a;}
+.v-dot{width:10px;height:10px;background:#d4af6a;border-radius:50%;flex-shrink:0;}
+.donate-wrap{background:#1a3a2a;padding:60px 40px;}
+.donate-inner{max-width:700px;margin:0 auto;text-align:center;}
+.donate-inner .section-tag{color:#d4af6a;}
+.donate-inner .section-title{color:#fff;font-size:2rem;margin-bottom:8px;}
+.donate-inner .section-title span{color:#d4af6a;}
+.donate-inner p{color:#9dbf9e;font-size:0.97rem;margin-bottom:32px;font-style:italic;}
+.donate-card{background:#fff;padding:36px;max-width:480px;margin:0 auto;}
+.donate-card label{display:block;font-family:sans-serif;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;color:#555;margin-bottom:6px;text-align:left;}
+.donate-card input,.donate-card select{width:100%;padding:12px 14px;border:1px solid #ccc;font-size:1rem;margin-bottom:18px;font-family:sans-serif;background:#fafafa;}
+.amount-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px;}
+.amt-btn{padding:10px 4px;border:1.5px solid #1a3a2a;background:#fff;font-family:sans-serif;font-size:0.85rem;font-weight:600;color:#1a3a2a;cursor:pointer;transition:all 0.15s;}
+.amt-btn:hover,.amt-btn.active{background:#1a3a2a;color:#d4af6a;}
+.donate-submit{width:100%;background:#d4af6a;color:#1a3a2a;border:none;padding:16px;font-family:sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;}
+.donate-submit:hover{background:#e8c97e;}
+.secure-note{font-family:sans-serif;font-size:0.75rem;color:#9dbf9e;margin-top:14px;text-align:center;}
+.sermons-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.sermon-card{background:#fff;border:1px solid #e8e4de;padding:20px;}
+.sermon-date{font-family:sans-serif;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;color:#d4af6a;margin-bottom:6px;}
+.sermon-title{font-size:1rem;font-weight:bold;color:#1a3a2a;margin-bottom:8px;line-height:1.4;}
+.sermon-speaker{font-family:sans-serif;font-size:0.82rem;color:#888;}
+footer{background:#111;color:#999;text-align:center;padding:32px 20px;font-family:sans-serif;font-size:0.82rem;}
+footer span{color:#d4af6a;}
+.success-msg{display:none;background:#e8f5e9;border:1px solid #4caf50;color:#2e7d32;padding:14px;margin-top:12px;font-family:sans-serif;font-size:0.9rem;text-align:center;}
+</style>
+
+<div class="topbar">
+  <div id="clock">Loading...</div>
+</div>
+
+<nav>
+  <div class="nav-brand">Empangeni <span>Church</span></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#sermons">Sermons</a>
+    <a href="#donate">Donate</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <span class="hero-cross">✝</span>
+  <h1>Welcome to<br><span>Empangeni Church</span></h1>
+  <p>"A place of faith, hope, and community — all are welcome here."</p>
+  <a class="hero-btn" href="#donate">Make a Donation</a>
+</div>
+
+<div class="service-bar">
+  <div class="service-item">
+    <div class="label">Sunday Service</div>
+    <div class="value">9:00 AM</div>
+  </div>
+  <div class="service-item">
+    <div class="label">Bible Study</div>
+    <div class="value">Wednesdays 6 PM</div>
+  </div>
+  <div class="service-item">
+    <div class="label">Youth Group</div>
+    <div class="value">Fridays 5 PM</div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="section-tag">Who we are</div>
+  <div class="section-title">About Empangeni Church</div>
+  <div class="divider"></div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Empangeni Church is a vibrant, faith-filled community rooted in the love of God and service to one another. Located in the heart of Empangeni, KwaZulu-Natal, we welcome people from all walks of life to come as they are.</p>
+      <br>
+      <p>Our doors are always open — whether you're seeking spiritual growth, community connection, or simply a place to belong. We believe that together, we are stronger.</p>
+    </div>
+    <div>
+      <ul class="values-list">
+        <li><span class="v-dot"></span> Faith grounded in Scripture</li>
+        <li><span class="v-dot"></span> A welcoming community for all</li>
+        <li><span class="v-dot"></span> Prayer, worship & praise</li>
+        <li><span class="v-dot"></span> Serving the Empangeni community</li>
+        <li><span class="v-dot"></span> Youth & family programmes</li>
+        <li><span class="v-dot"></span> Transparent & accountable giving</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="sermons" style="background:#f0ece4;padding:60px 40px;max-width:100%;">
+  <div style="max-width:900px;margin:0 auto;">
+    <div class="section-tag">Recent messages</div>
+    <div class="section-title">Latest Sermons</div>
+    <div class="divider"></div>
+    <div class="sermons-grid">
+      <div class="sermon-card">
+        <div class="sermon-date">April 20, 2025</div>
+        <div class="sermon-title">Walking in God's Purpose</div>
+        <div class="sermon-speaker">Pastor James Dlamini</div>
+      </div>
+      <div class="sermon-card">
+        <div class="sermon-date">April 13, 2025</div>
+        <div class="sermon-title">The Power of Prayer</div>
+        <div class="sermon-speaker">Pastor James Dlamini</div>
+      </div>
+      <div class="sermon-card">
+        <div class="sermon-date">April 6, 2025</div>
+        <div class="sermon-title">Faith Over Fear</div>
+        <div class="sermon-speaker">Pastor James Dlamini</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="donate-wrap" id="donate">
+  <div class="donate-inner">
+    <div class="section-tag">Support the ministry</div>
+    <div class="section-title">Give <span>Generously</span></div>
+    <p>"Each of you should give what you have decided in your heart to give." — 2 Corinthians 9:7</p>
+    <div class="donate-card">
+      <label>Select amount (ZAR)</label>
+      <div class="amount-grid">
+        <button class="amt-btn" onclick="setAmt(this,'50')">R50</button>
+        <button class="amt-btn active" onclick="setAmt(this,'100')">R100</button>
+        <button class="amt-btn" onclick="setAmt(this,'250')">R250</button>
+        <button class="amt-btn" onclick="setAmt(this,'500')">R500</button>
+      </div>
+      <label>Or enter custom amount</label>
+      <input type="number" id="customAmt" placeholder="e.g. 150" min="1">
+      <label>Full name</label>
+      <input type="text" id="donorName" placeholder="Your name">
+      <label>Email address</label>
+      <input type="email" id="donorEmail" placeholder="your@email.com">
+      <label>Donation type</label>
+      <select id="donationType">
+        <option>General Offering</option>
+        <option>Tithe</option>
+        <option>Building Fund</option>
+        <option>Youth Ministry</option>
+        <option>Community Outreach</option>
+      </select>
+      <button class="donate-submit" onclick="submitDonation()">Donate Now</button>
+      <div class="secure-note">All donations are securely processed. Thank you for your generosity.</div>
+      <div class="success-msg" id="successMsg">Thank you for your donation! God bless you. A confirmation will be sent to your email.</div>
+    </div>
+  </div>
+</div>
+
+<section id="contact">
+  <div class="section-tag">Find us</div>
+  <div class="section-title">Contact & Location</div>
+  <div class="divider"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;">
+    <div style="font-family:sans-serif;font-size:0.9rem;line-height:2;color:#444;">
+      <div><strong style="color:#1a3a2a;">Address:</strong> Empangeni, KwaZulu-Natal, South Africa</div>
+      <div><strong style="color:#1a3a2a;">Phone:</strong> +27 72 345 6781</div>
+      <div><strong style="color:#1a3a2a;">Email:</strong> info@empangenichurch.co.za</div>
+      <div><strong style="color:#1a3a2a;">Sunday Service:</strong> 9:00 AM – 11:30 AM</div>
+    </div>
+    <div style="background:#e8f0e8;padding:24px;font-family:sans-serif;font-size:0.88rem;color:#1a3a2a;line-height:1.8;">
+      <strong>Prayer Request?</strong><br>
+      We'd love to pray with you. Reach out to us directly or speak to one of our pastors after the Sunday service. No request is too big or too small.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div style="margin-bottom:8px;">✝ <span>Empangeni Church</span> — Empangeni, KwaZulu-Natal</div>
+  <div>Built with love by <span>Muhammad Swaleh</span> &nbsp;|&nbsp; &copy; 2025</div>
+</footer>
+
+<script>
+var selectedAmt = '100';
+function setAmt(btn, val) {
+  document.querySelectorAll('.amt-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  selectedAmt = val;
+  document.getElementById('customAmt').value = '';
+}
+function submitDonation() {
+  var name = document.getElementById('donorName').value.trim();
+  var email = document.getElementById('donorEmail').value.trim();
+  var custom = document.getElementById('customAmt').value.trim();
+  var amt = custom || selectedAmt;
+  if (!name || !email || !amt) { alert('Please fill in all fields before donating.'); return; }
+  document.getElementById('successMsg').style.display = 'block';
+  document.getElementById('donorName').value = '';
+  document.getElementById('donorEmail').value = '';
+  document.getElementById('customAmt').value = '';
+}
+function updateClock() {
+  var now = new Date();
+  var days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+  var ampm = h >= 12 ? 'PM' : 'AM';
+  h = h % 12 || 12;
+  var time = h + ':' + (m<10?'0':'')+m + ':' + (s<10?'0':'')+s + ' ' + ampm;
+  var date = days[now.getDay()] + ', ' + now.getDate() + ' ' + months[now.getMonth()] + ' ' + now.getFullYear();
+  document.getElementById('clock').textContent = date + '   |   ' + time;
+}
+updateClock();
+setInterval(updateClock, 1000);
+</script>
